@@ -1,0 +1,36 @@
+name: Request a free docs audit
+description: Get a written audit of your project's documentation against its code.
+title: "Audit request: <repo name>"
+labels: ["audit-requested"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/you/your-project
+    validations:
+      required: true
+  - type: dropdown
+    id: pain
+    attributes:
+      label: What hurts most right now?
+      options:
+        - README is out of date
+        - No API / CLI reference
+        - Users keep asking the same questions
+        - Onboarding new contributors is slow
+        - Not sure — tell me what's missing
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything I should know?
+      placeholder: Who uses it, what's changing soon, docs you've already tried.
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Confirm
+      options:
+        - label: The repo is public and I'm a maintainer or contributor.
+          required: true
